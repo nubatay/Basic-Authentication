@@ -21,15 +21,16 @@ if (isset($_GET['user'])) {
 <html>
 <head>
     <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="container">
+    <h2>Welcome, <?php echo htmlspecialchars($username); ?> 👋</h2>
+    <p>Email (Session): <?php echo htmlspecialchars($_SESSION['email']); ?></p>
+    <p>Name from cookie : <?php echo isset($_COOKIE['name']) ? htmlspecialchars($_COOKIE['name']) : "Cookie not set"; ?></p>
 
-<h2>Welcome, <?php echo htmlspecialchars($username); ?> 👋</h2>
-<p>Email (Session): <?php echo htmlspecialchars($_SESSION['email']); ?></p>
-<p>Name from cookie : <?php echo isset($_COOKIE['name']) ? htmlspecialchars($_COOKIE['name']) : "Cookie not set"; ?></p>
-
-<br>
-<a href="logout.php">Logout</a>
-
+    <br>
+    <a href="logout.php">Logout</a>
+</div>
 </body>
 </html>

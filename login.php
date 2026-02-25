@@ -30,23 +30,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Form Page</title>
+    <title>Log in</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="container">
+    <h2>Login</h2>
 
-<h2>Login</h2>
+    <?php if (isset($error)) echo "<p style='color:red;'>$error</p>"; ?>
 
-<?php if (isset($error)) echo "<p style='color:red;'>$error</p>"; ?>
+    <form method="POST">
+        <label>Name:</label><br>
+        <input type="text" name="name" placeholder="Your Name"><br><br>
 
-<form method="POST">
-    <label>Name:</label><br>
-    <input type="text" name="name" placeholder="Your Name"><br><br>
+        <label>Email:</label><br>
+        <input type="text" name="email" placeholder="Your Email"><br><br>
 
-    <label>Email:</label><br>
-    <input type="text" name="email" placeholder="Your Email"><br><br>
-
-    <button type="submit">Submit</button>
-</form>
-
+        <button type="submit">Submit</button>
+    </form>
+</div>
 </body>
 </html>
